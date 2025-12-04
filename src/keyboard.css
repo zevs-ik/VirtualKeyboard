@@ -1,0 +1,531 @@
+#virtual-keyboard-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    display: none;
+    animation: fadeIn 0.3s ease-out;
+    width: fit-content;
+    height: fit-content;
+    margin: 0 auto;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.virtual-keyboard {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 100%);
+    border-radius: 20px;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    max-width: 1200px;
+    width: 95vw;
+    padding: 25px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    backdrop-filter: blur(20px);
+    overflow: visible;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.virtual-keyboard.light-theme {
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.keyboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    transition: border-color 0.3s ease;
+    gap: 15px;
+    cursor: grab;
+    user-select: none;
+}
+
+.keyboard-header:active {
+    cursor: grabbing;
+}
+
+.virtual-keyboard.light-theme .keyboard-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.keyboard-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.keyboard-drag-handle {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: grab;
+    user-select: none;
+    padding: 0 5px;
+    transition: color 0.3s ease;
+    flex-shrink: 0;
+}
+
+.keyboard-drag-handle:hover {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.keyboard-drag-handle:active {
+    cursor: grabbing;
+}
+
+.virtual-keyboard.light-theme .keyboard-drag-handle {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+.virtual-keyboard.light-theme .keyboard-drag-handle:hover {
+    color: rgba(0, 0, 0, 0.7);
+}
+
+.keyboard-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    transition: color 0.3s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.virtual-keyboard.light-theme .keyboard-title {
+    color: rgba(0, 0, 0, 0.85);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.keyboard-suggestions-inline {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    overflow: hidden;
+}
+
+.keyboard-header-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.keyboard-theme-toggle,
+.keyboard-close {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.virtual-keyboard.light-theme .keyboard-theme-toggle,
+.virtual-keyboard.light-theme .keyboard-close {
+    background: rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    color: rgba(0, 0, 0, 0.8);
+}
+
+.keyboard-theme-toggle:hover,
+.keyboard-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+.virtual-keyboard.light-theme .keyboard-theme-toggle:hover,
+.virtual-keyboard.light-theme .keyboard-close:hover {
+    background: rgba(0, 0, 0, 0.15);
+    color: #000000;
+}
+
+.suggestions-container {
+    display: none;
+}
+
+.suggestion-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    white-space: nowrap;
+    min-height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.virtual-keyboard.light-theme .suggestion-btn {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    color: #222;
+}
+
+.suggestion-btn:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.suggestion-btn:active {
+    background: rgba(255, 255, 255, 0.8);
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.suggestion-btn.selected {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 3px 12px rgba(102, 126, 234, 0.3);
+}
+
+.keyboard-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.keyboard-key {
+    background: rgba(45, 45, 65, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 8px;
+    min-width: 50px;
+    height: 50px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    flex: 1;
+    max-width: 80px;
+}
+
+.virtual-keyboard.light-theme .keyboard-key {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: #333;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.keyboard-key:hover {
+    background: rgba(60, 60, 85, 1);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.virtual-keyboard.light-theme .keyboard-key:hover {
+    background: rgba(255, 255, 255, 1);
+    border-color: rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.keyboard-key:active {
+    background: rgba(35, 35, 55, 0.9);
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.keyboard-key.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+
+
+.keyboard-key.space-key {
+    min-width: 300px !important;
+    width: 300px !important;
+    max-width: 400px !important;
+    flex: 2 1 300px !important;
+    background: rgba(35, 35, 55, 0.8);
+    border-radius: 15px;
+}
+
+.keyboard-key.lang-key {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+    color: white;
+    font-weight: 700;
+    flex: 1.5;
+    min-width: 70px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.keyboard-key.special-key:hover, .keyboard-key.space-key:hover {
+    background: rgba(55, 55, 75, 0.9);
+}
+
+.keyboard-key.lang-key:hover {
+    background: linear-gradient(135deg, #0984e3 0%, #74b9ff 100%);
+    transform: translateY(-2px) scale(1.05);
+}
+
+.keyboard-key.mic-key {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+    color: white;
+    font-weight: 700;
+    flex: 1.5;
+    min-width: 70px;
+    font-size: 20px;
+    animation: none;
+}
+
+.keyboard-key.mic-key:hover {
+    background: linear-gradient(135deg, #0984e3 0%, #74b9ff 100%);
+    transform: translateY(-2px) scale(1.05);
+}
+
+.keyboard-key.mic-key.recording {
+    background: linear-gradient(135deg, #e17055 0%, #d63031 100%);
+    animation: recording-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes recording-pulse {
+    0%, 100% {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), 0 0 0 0 rgba(214, 48, 49, 0.7);
+    }
+    50% {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), 0 0 0 10px rgba(214, 48, 49, 0);
+    }
+}
+
+.keyboard-key.special-key {
+    background: rgba(40, 40, 60, 0.8);
+    color: #b0b0b0;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex: 1.8;
+    min-width: 80px;
+}
+
+.virtual-keyboard.light-theme .keyboard-key.special-key {
+    background: rgba(220, 220, 230, 0.9);
+    color: #555;
+}
+
+.virtual-keyboard-icon {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 100%);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: white;
+    font-size: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.virtual-keyboard-icon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.virtual-keyboard-icon:active {
+    transform: scale(0.95);
+}
+
+.virtual-keyboard-icon.active {
+    background: linear-gradient(135deg, #2d2d4a 0%, #1a1a2e 100%);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(100, 100, 200, 0.4);
+    border-color: rgba(150, 150, 255, 0.3);
+}
+
+@media (max-width: 768px) {
+    .virtual-keyboard {
+        margin: 0;
+        border-radius: 20px 20px 0 0;
+        max-width: 100%;
+        width: 100vw;
+        padding: 16px;
+    }
+    
+    .keyboard-key {
+        min-width: 30px;
+        height: 42px;
+        font-size: 14px;
+        padding: 6px;
+        max-width: 60px;
+    }
+    
+    .keyboard-key.space-key {
+        min-width: 150px;
+        flex: 4;
+    }
+    
+    .keyboard-key.lang-key {
+        min-width: 45px;
+        flex: 1.5;
+    }
+    
+    .keyboard-key.mic-key {
+        min-width: 45px;
+        flex: 1.5;
+        font-size: 18px;
+    }
+    
+    .keyboard-key.special-key {
+        min-width: 55px;
+        flex: 1.8;
+        font-size: 10px;
+    }
+    
+    .keyboard-row {
+        gap: 4px;
+    }
+    
+    .keyboard-layout {
+        gap: 6px;
+    }
+    
+    .suggestions-container {
+        padding: 8px;
+        margin-bottom: 10px;
+        max-height: 60px;
+        gap: 6px;
+    }
+    
+    .suggestion-btn {
+        font-size: 12px;
+        padding: 4px 8px;
+        min-height: 28px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .virtual-keyboard-icon {
+        width: 120px;
+        height: 120px;
+        font-size: 56px;
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .virtual-keyboard-icon {
+        width: 140px;
+        height: 140px;
+        font-size: 64px;
+        bottom: 10px;
+        right: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .virtual-keyboard {
+        padding: 12px;
+        width: 100vw;
+    }
+    
+    .keyboard-key {
+        min-width: 25px;
+        height: 38px;
+        font-size: 12px;
+        padding: 4px;
+        max-width: 50px;
+    }
+    
+    .keyboard-key.space-key {
+        min-width: 120px;
+        flex: 4;
+    }
+    
+    .keyboard-key.lang-key {
+        min-width: 35px;
+        font-size: 9px;
+        flex: 1.5;
+    }
+    
+    .keyboard-key.mic-key {
+        min-width: 35px;
+        flex: 1.5;
+        font-size: 16px;
+    }
+    
+    .keyboard-key.special-key {
+        min-width: 45px;
+        font-size: 9px;
+        flex: 1.8;
+    }
+    
+    .keyboard-row {
+        gap: 3px;
+    }
+    
+    .keyboard-layout {
+        gap: 4px;
+    }
+    
+    .suggestions-container {
+        padding: 6px;
+        margin-bottom: 8px;
+        max-height: 50px;
+        gap: 4px;
+    }
+    
+    .suggestion-btn {
+        font-size: 11px;
+        padding: 3px 6px;
+        min-height: 24px;
+    }
+} 
